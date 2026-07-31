@@ -1,0 +1,46 @@
+---
+interface SpecialityItem {
+  title: string;
+  description: string;
+}
+
+interface SpecialitySection {
+  heading: string;
+  items: SpecialityItem[];
+}
+
+const props = Astro.props as {
+  specialities?: SpecialitySection;
+};
+
+const specialities: SpecialitySection = props.specialities ?? {
+  heading: "",
+  items: [],
+};
+---
+
+<section class="py-16 lg:py-20 bg-[#F4F4F4]">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-center text-4xl font-medium text-[#004681] mb-14">
+      {specialities.heading}
+    </h2>
+
+    <div
+      class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14"
+    >
+      {
+        specialities.items.map((item: SpecialityItem) => (
+          <div>
+            <h3 class="text-[#004681] text-2xl font-medium mb-2">
+              {item.title}
+            </h3>
+
+            <p class="text-[#2c2c2c] leading-6 text-md font-light">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

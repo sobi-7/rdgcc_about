@@ -1,0 +1,109 @@
+---
+const { contact } = Astro.props;
+---
+
+<section class="py-16 lg:py-20 bg-[#ECEFF1]">
+    <div class="max-w-2xl mx-auto px-6">
+        <h2 class="text-center text-4xl md:text-5xl text-[#004681] mb-12">
+            {contact.heading}
+        </h2>
+
+        <form class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label
+                        for="first-name"
+                        class="text-lg font-light text-[#2c2c2c]"
+                        >First name <span class="text-red-700">*</span></label
+                    >
+                    <input
+                        class="border border-[#d1d5db] outline-none focus:outline-none focus:ring-1 focus:ring-[#004681] bg-white h-12 shadow-md rounded-sm"
+                        type="text"
+                        id="first-name"
+                        placeholder=""
+                    />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label
+                        for="last-name"
+                        class="text-lg font-light text-[#2c2c2c]"
+                        >Last name<span class="text-red-700">*</span></label
+                    >
+                    <input
+                        class="border border-[#d1d5db] outline-none focus:outline-none focus:ring-1 focus:ring-[#004681] bg-white h-12 shadow-md rounded-sm"
+                        type="text"
+                        id="first-name"
+                        placeholder=""
+                    />
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label for="email" class="text-lg font-light text-[#2c2c2c]"
+                        >Email <span class="text-red-700">*</span></label
+                    >
+                    <input
+                        class="border border-[#d1d5db] outline-none focus:outline-none focus:ring-1 focus:ring-[#004681] bg-white h-12 shadow-md rounded-sm"
+                        type="email"
+                        id="email"
+                        placeholder=""
+                    />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="phone" class="text-lg font-light text-[#2c2c2c]"
+                        >Phone <span class="text-red-700">*</span></label
+                    >
+                    <input
+                        class="border border-[#d1d5db] outline-none focus:outline-none focus:ring-1 focus:ring-[#004681] bg-white h-12 shadow-md rounded-sm"
+                        type="tel"
+                        id="phone"
+                        placeholder=""
+                    />
+                </div>
+            </div>
+
+            <div class="flex flex-col">
+                <label for="select" class="text-lg font-light text-[#2c2c2c]"
+                    >Purpose <span class="text-red-700">*</span>
+                </label>
+                <select
+                    class="border border-[#d1d5db] outline-none focus:outline-none focus:ring-1 focus:ring-[#004681] bg-white h-12 shadow-md rounded-sm"
+                    id="select"
+                >
+                    <option>Select...</option>
+
+                    {
+                        contact.purposeOptions.map((option: any) => (
+                            <option>{option}</option>
+                        ))
+                    }
+                </select>
+            </div>
+
+            <label for="message" class="text-lg font-light text-[#2c2c2c]"
+                >Message</label
+            >
+            <div class="flex flex-col">
+                <textarea
+                    class="border border-[#d1d5db] outline-none bg-white shadow-md focus:outline-none focus:ring-1 focus:ring-[#004681] rounded-sm"
+                    rows="5"></textarea>
+            </div>
+
+            <label class="text-[#2c2c2c] text-lg">
+                <input type="checkbox" />
+                I agree to the
+                <a class="text-[#004681] underline" href={contact.termsLink}>
+                    Terms & Conditions
+                </a>
+            </label>
+            <div class="flex justify-center">
+                <button
+                    class="bg-[#003A6B] text-white rounded-full px-6 py-3 mt-4 font-light text-base"
+                >
+                    {contact.buttonText}
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

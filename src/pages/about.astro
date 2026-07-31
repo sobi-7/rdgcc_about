@@ -1,0 +1,58 @@
+---
+import { client } from "../lib/sanity";
+import Hero from "../components/Hero.astro";
+import Intro from "../components/Intro.astro";
+import Stats from "../components/Stats.astro";
+import Specialities from "../components/Specialities.astro";
+import Commitments from "../components/commitments.astro";
+import "../styles/global.css";
+import OfficeInfo from "../components/officeInfo.astro";
+import Contact from "../components/contact.astro";
+import Seo from "../components/Seo.astro";
+
+let about = null;
+let error = null;
+
+try {
+  about = await client.fetch(`
+*[_type=="about"][0]
+`);
+  if (!about) {
+    throw new Error("about page is not found in sanity");
+  }
+} catch (err) {
+  console.error(err);
+  error = err;
+}
+---
+{error? (
+<section class="min-h-screen flex items-center justify-center">
+  <div class="text-center">
+    <h2 class="text-3xl font-semibold text-red-600">
+      Something went wrong
+    </h2>
+
+    <p class="mt-4 text-gray-600">
+      Unable to load the page content.
+    </p>
+  </div>
+</section>
+) : (
+  <>
+<Hero hero={about.hero} />
+<Stats
+  stats={about.statistics}
+  heading={about.heading}
+  description={about.description}
+/>
+<Intro intro={about.companyIntro} />
+
+<Specialities specialities={about.specialities} />
+
+<Commitments commitments={about.commitments} />
+<OfficeInfo office={about.office} />
+<Contact contact={about.contact} />
+<Seo seo={about.seo} />
+</>
+)
+}

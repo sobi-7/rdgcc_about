@@ -1,0 +1,27 @@
+---
+import { urlFor } from "../lib/image";
+import "../styles/global.css";
+import { Star } from "@lucide/astro";
+
+const { hero } = Astro.props;
+---
+
+<section
+    class="h-[400px] bg-cover bg-center bg-[#08172e] flex items-center justify-center"
+>
+    <div class="text-center text-white">
+        <div
+            class="mx-auto h-10 w-10 rounded-full bg-[#00549F] flex items-center justify-center"
+        >
+            <Star class="mx-auto h-5 w-5" />
+        </div>
+
+        <h1 class="text-5xl font-medium md:text-6xl lg:text-6xl">
+            {hero.title}
+        </h1>
+
+        <p class="mt-4 text-[25px]">
+            {hero.subtitle}
+        </p>
+    </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import { User, Hourglass, PiggyBank, Handshake } from "@lucide/astro";
+
+interface CommitmentsItem {
+  title: string;
+  description: string;
+}
+
+interface CommitmentsSection {
+  heading: string;
+  items: CommitmentsItem[];
+}
+
+const props = Astro.props as {
+  commitments?: CommitmentsSection;
+};
+
+const commitments: CommitmentsSection = props.commitments ?? {
+  heading: "",
+  items: [],
+};
+
+const icons = [User, PiggyBank, Hourglass, Handshake];
+---
+
+<section class="py-16 lg:py-20 bg-[#F4F4F4]">
+  <div class="max-w-6xl mx-auto px-4">
+    <h2 class="text-center text-4xl font-medium text-[#004681] mb-14">
+      {commitments.heading}
+    </h2>
+
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-14"
+    >
+      {
+        commitments.items.map((item: CommitmentsItem, index: number) => {
+          const IconComponent = icons[index % icons.length];
+
+          return (
+            <div>
+              <div class="w-10 h-10 bg-[#336B9A] rounded-full flex items-center justify-center mb-6">
+                <IconComponent class="w-6 h-6 text-white" />
+              </div>
+
+              <h3 class="text-[#004681] text-xl font-medium mb-3">
+                {item.title}
+              </h3>
+              <p class="text-[#2c2c2c] leading-6 text-md font-light">
+                {item.description}
+              </p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

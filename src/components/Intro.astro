@@ -1,0 +1,16 @@
+---
+import { PortableText } from "astro-portabletext";
+
+const { intro } = Astro.props;
+---
+
+<section class="py-14 bg-[#F4F4F4]">
+  <div
+    class="prose marker:text-[#2c2c2c] prose-strong:text-[#2c2c2c] prose-strong:font-medium marker:text-xl
+    max-w-5xl mx-auto px-6 lg:px-12 font-light text-md text-[#2c2c2c] leading-6"
+  >
+    <div class="intro-content">
+      <PortableText value={intro.content} />
+    </div>
+  </div>
+</section>
